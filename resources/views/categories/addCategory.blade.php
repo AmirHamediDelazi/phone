@@ -1,0 +1,29 @@
+@extends('master')
+@section('title','ثبت دسته بندی')
+@section('main')
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="jumbotron jum-table snow-container">
+                <canvas id="snow-canvas"></canvas>
+                <form role="form" method="post" action="{{route('categories.store')}}">
+                    @csrf
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="title">عنوان دسته</label>
+                            <input type="text" name="title" class="form-control" id="title"
+                                   placeholder="عنوان دسته را وارد کنید" {{--required--}}>
+                        </div>
+                        @error('title')
+                        <small class="text-danger">{{$message}}</small>
+                        @enderror
+                    </div>
+                    <!-- /.card-body -->
+
+                    <div class="card-footer">
+                        <button name="submit_cat" type="submit" class="btn btn-primary">ثبت دسته</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
